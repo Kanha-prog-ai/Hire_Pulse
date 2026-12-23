@@ -52,8 +52,8 @@ export const listJobs = asyncHandler(async (req, res) => {
   const where = ["j.status = 'OPEN'"];
   const params = [];
   if (q) {
-    where.push('MATCH(j.title, j.description) AGAINST (? IN NATURAL LANGUAGE MODE)');
-    params.push(q);
+    where.push('(j.title LIKE ? OR j.description LIKE ?)');
+    params.push(`%${q}%`, `%${q}%`);
   }
 
   const [jobs] = await pool.query(

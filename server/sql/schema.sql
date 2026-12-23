@@ -70,7 +70,6 @@ CREATE TABLE jobs (
   created_at        TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
   KEY idx_jobs_recruiter (recruiter_id),
   KEY idx_jobs_status (status),
-  FULLTEXT KEY ft_jobs_text (title, description),
   CONSTRAINT fk_jobs_recruiter FOREIGN KEY (recruiter_id)
     REFERENCES users(id) ON DELETE CASCADE
 ) ENGINE=InnoDB;

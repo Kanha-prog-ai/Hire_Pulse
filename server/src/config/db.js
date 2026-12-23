@@ -1,6 +1,6 @@
 import mysql from 'mysql2/promise';
 import { env } from './env.js';
-
+const isLocal = env.DB_HOST === 'localhost';
 export const pool = mysql.createPool({
   host: env.DB_HOST,
   port: env.DB_PORT,
@@ -10,9 +10,9 @@ export const pool = mysql.createPool({
   waitForConnections: true,
   connectionLimit: 10,
   namedPlaceholders: true,
-  allowPublicKeyRetrieval: true, // OK for local development only
+  ssl: isLocal ? undefined : { minVersion: 'TLSv1.2', rejectUnauthorized: true },
+  allowPublicKeyRetrieval: isLocal,
 });
-
 export async function testConnection() {
   const conn = await pool.getConnection();
   await conn.ping();
